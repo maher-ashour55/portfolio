@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Maher Ashour, Computer Engineering student and web developer. Explore projects in REST APIs, full-stack development, and software engineering.">
-  <meta name="theme-color" content="#f5f5f0">
+  <meta name="theme-color" content="#f3ede3">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <title>Maher Ashour | Software Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/interactions.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,19 +25,27 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="nav-github" href="https://github.com/maher-ashour55">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="theme-control">
+        <span class="theme-caption"><span class="theme-label" id="theme-label">Light</span><small>Pull to switch</small></span>
+        <button class="lamp" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" aria-describedby="lamp-help">
+          <span class="lamp-wire" aria-hidden="true"></span>
+          <span class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></span>
+          <span class="lamp-cord" aria-hidden="true"><span class="lamp-knob"></span></span>
+        </button>
+        <span class="sr-only" id="lamp-help">Pull the cord down or press to switch between light and dark mode.</span>
+      </div>
     </nav>
   </header>
   <main id="main">
     <section class="hero shell" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="availability"><span aria-hidden="true"></span> Open to web development internships</p>
-        <h1 id="hero-title">Maher Ashour</h1>
+        <p class="availability"><span aria-hidden="true"></span> Open to Frontend &amp; Backend internships</p>
+        <h1 id="hero-title">Maher<br>Ashour<span class="hero-period">.</span></h1>
         <p class="hero-role">Software Engineering</p>
         <p class="hero-intro">Computer Engineering student at <strong>An-Najah National University</strong> with hands-on experience building web applications and REST APIs through academic and personal projects.</p>
         <div class="actions">
           <a class="button primary" href="#projects">View Projects <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="Maher_AshourCV.pdf" target="_blank" rel="noopener" type="application/pdf">Download CV <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="Maher_Ashour_CV_LaTeX.pdf" target="_blank" rel="noopener" type="application/pdf">Download CV <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-socials">
           <a href="https://github.com/maher-ashour55">GitHub <span aria-hidden="true">↗</span></a>
@@ -44,40 +55,55 @@
       </div>
       <figure class="portrait">
         <img src="assets/maher-ashour.jpg" alt="Portrait of Maher Ashour" width="635" height="845" fetchpriority="high">
-        <figcaption><span>Tulkarm, Palestine</span><span class="portrait-dot" aria-hidden="true"></span></figcaption>
+        <figcaption><span>Tulkarm, Palestine</span><span>Computer Engineering</span></figcaption>
       </figure>
     </section>
 
     <section id="projects" class="section project-section" aria-labelledby="projects-title">
       <div class="shell">
         <div class="section-heading">
-          <div><p class="eyebrow">Portfolio</p><h2 id="projects-title">Selected projects</h2></div>
-          <p>Practical work across backend development, full-stack applications, and software testing.</p>
+          <div><p class="eyebrow">Selected work</p><h2 id="projects-title">Projects<span class="hero-period">.</span></h2></div>
+          <p>Academic and personal projects spanning REST APIs, full-stack web applications and distributed systems.</p>
         </div>
         <div class="featured-grid">
           <article class="project-card featured">
-            <div class="project-top"><span class="project-type">Backend · REST API</span><span class="project-icon" aria-hidden="true">{ }</span></div>
+            <div class="project-top"><span class="project-type">Backend · REST API</span></div>
             <h3>Qaryati</h3>
             <p class="project-summary">A versioned REST API for structured, sourced information about Palestinian villages.</p>
+            <div class="project-visual auth-visual" aria-label="Authentication architecture">
+              <div class="code-top"><span class="code-dot"></span><span>Qaryati / authentication</span></div>
+              <div class="api-line"><span class="api-method">POST</span><span>Login</span><span class="api-result">Access + refresh token</span></div>
+              <div class="api-line"><span class="api-method">POST</span><span>Refresh</span><span class="api-result">Rotate token</span></div>
+              <div class="api-line"><span class="api-method">POST</span><span>Logout</span><span class="api-result">Revoke session</span></div>
+              <div class="api-gate"><span>Role middleware</span><span aria-hidden="true">→</span><span>Protected routes</span></div>
+            </div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Implemented login, logout and token refresh with refresh token rotation and revocation for session management.</li>
               <li>Built reusable role-based authorization middleware and tested authentication and access rules using Jasmine and Supertest.</li>
             </ul>
-            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Jasmine</li><li>Supertest</li></ul>
-            <div class="project-links"><a class="text-link" href="https://github.com/ahmaddaghlas55/Qaryati-AdvSWE">GitHub <span aria-hidden="true">↗</span></a></div>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>PostgreSQL</li><li>Jasmine</li><li>Supertest</li></ul>
+            <div class="project-links"><a class="text-link" href="https://github.com/ahmaddaghlas55/Qaryati-AdvSWE">Source Code <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card featured">
-            <div class="project-top"><span class="project-type">Full-stack · E-commerce</span><span class="project-icon" aria-hidden="true">▤</span></div>
+            <div class="project-top"><span class="project-type">Full-stack · E-commerce</span></div>
             <h3>Data Coming</h3>
             <p class="project-summary">An e-commerce website for browsing and purchasing computer hardware and accessories.</p>
+            <div class="project-visual preview" data-gallery aria-label="Data Coming screenshots">
+              <div class="preview-frame"><img id="data-preview" src="assets/data-search.webp" alt="Data Coming product search interface" width="960" height="600" loading="lazy"></div>
+              <div class="preview-bar">
+                <button type="button" data-gallery-prev aria-label="Previous screenshot">←</button>
+                <span id="gallery-caption" aria-live="polite">Search · 1 / 3</span>
+                <button type="button" data-gallery-next aria-label="Next screenshot">→</button>
+              </div>
+            </div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Built product search, category filters, a stock-aware shopping cart and checkout.</li>
               <li>Developed an admin dashboard for products, inventory and orders, and deployed the application to Hostinger.</li>
             </ul>
             <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/data_coming_proj">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/data_coming_proj">Source Code <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
         <div class="other-grid">
@@ -85,30 +111,48 @@
             <p class="project-type">Distributed systems</p>
             <h3>Bazar.com</h3>
             <p class="project-summary">A multi-tier online bookstore with catalog, order and frontend services.</p>
+            <div class="project-visual architecture" aria-label="Explore the Bazar.com service architecture">
+              <div class="architecture-top"><button type="button" data-service="frontend" aria-pressed="true">Frontend</button></div>
+              <div class="architecture-lines" aria-hidden="true"></div>
+              <div class="architecture-bottom"><button type="button" data-service="catalog" aria-pressed="false">Catalog</button><button type="button" data-service="order" aria-pressed="false">Order</button></div>
+              <p id="service-detail" aria-live="polite">Exposes search, book information and purchase APIs; routes requests to backend services.</p>
+            </div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Configured Docker builds for the catalog, order and frontend services.</li>
               <li>Set service URLs through environment variables for local and containerized operation.</li>
             </ul>
             <ul class="tags" aria-label="Technologies"><li>Java</li><li>Spring Boot</li><li>SQLite</li><li>Docker</li></ul>
-            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/Bazar.com">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/Bazar.com">Source Code <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card">
             <p class="project-type">Software quality</p>
             <h3>Library Management System</h3>
-            <p class="project-summary">A team-developed Java application with automated build and testing workflows.</p>
+            <p class="project-summary">A Java application for books, users, loans and library services, with automated build and testing workflows.</p>
+            <div class="project-visual library-visual" aria-label="Library software testing workflow">
+              <div><span>Java</span><small>Application</small></div><span aria-hidden="true">→</span>
+              <div><span>JUnit</span><small>Unit tests</small></div><span aria-hidden="true">→</span>
+              <div><span>Maven</span><small>Build &amp; CI</small></div>
+            </div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Co-developed the application in a two-person team and wrote JUnit tests.</li>
               <li>Automated build and test checks using Maven and GitHub Actions.</li>
             </ul>
             <ul class="tags" aria-label="Technologies"><li>Java</li><li>JUnit 5</li><li>Maven</li><li>GitHub Actions</li><li>JaCoCo</li></ul>
-            <div class="project-links"><a class="text-link" href="https://github.com/meho-hos/proj-soft">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/meho-hos/proj-soft">Source Code <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card">
             <p class="project-type">Image processing</p>
             <h3>Digital Image Processing</h3>
             <p class="project-summary">A Python-based image enhancement and noise reduction pipeline.</p>
+            <div class="project-visual compare">
+              <div class="comparison-labels"><span>Before</span><span>After</span></div>
+              <div class="comparison-image"><canvas id="noise-canvas" width="420" height="220" aria-label="Interactive illustration of salt-and-pepper noise reduction"></canvas><span id="comparison-divider" aria-hidden="true"></span></div>
+              <label for="comparison-range">Reveal filtered image <span id="comparison-value">50%</span></label>
+              <input id="comparison-range" type="range" min="0" max="100" value="50">
+              <p class="visual-note">Illustrative median-filter demo using a synthetic sample.</p>
+            </div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Built gamma correction, sharpening and noise reduction operations.</li>
@@ -120,13 +164,14 @@
             <p class="project-type">Backend · REST API</p>
             <h3>Image Processing API</h3>
             <p class="project-summary">A REST API that resizes images on demand with configurable dimensions and caches generated images.</p>
+            <div class="project-visual resize-visual" aria-label="Image resizing workflow"><span class="resize-box">Original</span><span aria-hidden="true">→</span><span class="resize-box resized">Resized</span><span class="resize-cache">Cached output</span></div>
             <h4>My contribution</h4>
             <ul class="contributions">
               <li>Implemented image resizing with Sharp and an Express endpoint accepting width and height parameters.</li>
               <li>Wrote Jasmine tests for the resizing utility and API responses.</li>
             </ul>
             <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>TypeScript</li><li>Express</li><li>Sharp</li><li>Jasmine</li></ul>
-            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/image-processing-api">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/maher-ashour55/image-processing-api">Source Code <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
         <a class="all-projects" href="https://github.com/maher-ashour55">Explore my GitHub <span aria-hidden="true">↗</span></a>
@@ -134,7 +179,7 @@
     </section>
 
     <section id="skills" class="section shell" aria-labelledby="skills-title">
-      <div class="section-heading"><div><p class="eyebrow">Technical toolkit</p><h2 id="skills-title">Skills & technologies</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">Skills</p><h2 id="skills-title">Skills & technologies</h2></div></div>
       <div class="skills-grid">
         <article class="skill-card"><h3>Frontend</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li></ul></article>
         <article class="skill-card"><h3>Backend & databases</h3><ul class="tags"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>PHP</li><li>Prisma</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Spring Boot</li></ul></article>
@@ -146,7 +191,7 @@
 
     <section id="education" class="section education-section" aria-labelledby="education-title">
       <div class="shell">
-        <div class="section-heading"><div><p class="eyebrow">Background</p><h2 id="education-title">Education & certifications</h2></div></div>
+        <div class="section-heading"><div><p class="eyebrow">Education</p><h2 id="education-title">Education & certifications</h2></div></div>
         <div class="education-grid">
           <article class="education-card">
             <p class="eyebrow">Education</p>
@@ -176,7 +221,7 @@
           <a href="mailto:maherashoor48@gmail.com"><span>Email</span><strong>maherashoor48@gmail.com</strong><span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/maher-ashour-ba48542a8"><span>LinkedIn</span><strong>Maher Ashour</strong><span aria-hidden="true">↗</span></a>
           <a href="https://github.com/maher-ashour55"><span>GitHub</span><strong>maher-ashour55</strong><span aria-hidden="true">↗</span></a>
-          <a href="tel:+970595340025"><span>Phone</span><strong>+970 595 340 025</strong><span aria-hidden="true">↗</span></a>
+          <a href="tel:+970595340025"><span>Phone</span><strong>+970 59 534 0025</strong><span aria-hidden="true">↗</span></a>
         </address>
       </div>
     </section>
